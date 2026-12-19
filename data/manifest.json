@@ -1,0 +1,17 @@
+{
+  "site": {
+    "title": "ARQUIVO ATLAS",
+    "shortTitle": "ATLAS",
+    "description": "Preservação cartográfica das 3 dimensões, construções e registros da comunidade. Deploy por POZEz."
+  },
+  "dimensions": [
+    { "id": "overworld", "label": "SUPERFÍCIE", "bluemapId": "world", "color": "#10b981" },
+    { "id": "nether", "label": "NETHER", "bluemapId": "nether", "color": "#ef4444" },
+    { "id": "end", "label": "FIM", "bluemapId": "end", "color": "#a855f7" }
+  ],
+  "markerCategories": [
+    { "id": "cidades", "label": "Cidades", "file": "data/markers/cidades.json", "defaultIcon": "cidade.png" },
+    { "id": "monumentos", "label": "Monumentos", "file": "data/markers/monumentos.json", "defaultIcon": "monumento.png" },
+    { "id": "pontos_turisticos", "label": "Pontos Turísticos", "file": "data/markers/pontos_turisticos.json", "defaultIcon": "turistico.png" }
+  ]
+}

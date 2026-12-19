@@ -1,0 +1,23 @@
+{
+  "title": "FITFC",
+  "subtitle": "Acervo especial da comunidade",
+  "banner": {
+    "file": "fit1.png",
+    "title": "Registro Oficial",
+    "description": "Encontro geral reunindo os membros no monumento principal."
+  },
+  "items": [
+    {
+      "file": "fit2.png",
+      "title": "Construção da Sede",
+      "description": "Etapa inicial da fundação durante a primeira temporada.",
+      "date": "ANO 01"
+    },
+    {
+      "file": "fit3.png",
+      "title": "Evento Comunitário",
+      "description": "Celebração após a conclusão do projeto coletivo.",
+      "date": "ANO 02"
+    }
+  ]
+}

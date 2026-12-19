@@ -1,0 +1,20 @@
+{
+  "version": "5.30",
+  "useCookies": false,
+  "defaultToFlatView": false,
+  "resolutionDefault": 1.0,
+  "minZoomDistance": 5,
+  "maxZoomDistance": 100000,
+  "hiresSliderMax": 500,
+  "hiresSliderDefault": 100,
+  "hiresSliderMin": 0,
+  "lowresSliderMax": 7000,
+  "lowresSliderDefault": 2000,
+  "lowresSliderMin": 500,
+  "mapDataRoot": "https://pub-3e023bf1e49f47f1b2dbaaed46ad0127.r2.dev/maps",
+  "liveDataRoot": "https://pub-3e023bf1e49f47f1b2dbaaed46ad0127.r2.dev/maps",
+  "clientDecompression": true,
+  "maps": ["overworld", "nether", "end"],
+  "scripts": [],
+  "styles": []
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "ponto zero",
+    "x": 0,
+    "z": 0,
+    "type": "spawn",
+    "gallery": "spawn"
+  },
+  {
+    "id": 2,
+    "name": "Nova Ribeiro",
+    "x": 19736,
+    "z": 6280,
+    "type": "rock",
+    "gallery": "novaribeiro"
+  },
+  {
+    "id": 3,
+    "name": "Sayuri",
+    "x": -180,
+    "z": 700,
+    "type": "fish_cake",
+    "gallery": "sayuri"
+  },
+  {
+    "id": 4,
+    "name": "Alteia",
+    "x": -465,
+    "z": -82,
+    "type": "trident",
+    "gallery": "alteia"
+  },
+  {
+    "id": 5,
+    "name": "Montain Lake",
+    "x": -260,
+    "z": -1493,
+    "type": "snowflake",
+    "gallery": "montainlake"
+  },
+  {
+    "id": 6,
+    "name": "Dragon city",
+    "x": -3680,
+    "z": -329,
+    "type": "dragon",
+    "gallery": "dragoncity"
+  },
+  {
+    "id": 7,
+    "name": "Cherry field",
+    "x": 4536,
+    "z": -1406,
+    "type": "cherry_blossom",
+    "gallery": "cherryfield"
+  },
+  {
+    "id": 8,
+    "name": "Camelot",
+    "x": -1718,
+    "z": -54,
+    "type": "eggplant",
+    "gallery": "camelot"
+  },
+  {
+    "id": 9,
+    "name": "Boreal",
+    "x": 440,
+    "z": 303,
+    "type": "eggplant",
+    "gallery": "Boreal"
+  }
+]

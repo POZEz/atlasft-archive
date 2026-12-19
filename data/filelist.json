@@ -1,0 +1,56 @@
+{
+  "generated": "2026-12-15T14:17:03.006400+00:00",
+  "dirs": {
+    "data": [
+      "cronicas.json",
+      "fitfc.json",
+      "mcMMO.json",
+      "players.json"
+    ],
+    "fitfc": [
+      "fit1.png",
+      "fit2.png",
+      "fit3.png",
+      "fit4.png",
+      "fit5.png",
+      "fit6.png"
+    ],
+    "data/markers": [
+      "cidades.json"
+    ],
+    "static/galeria/Alteia": [
+      "alteia1.png",
+      "alteia2.png",
+      "alteia3.png"
+    ],
+    "static/galeria/Sayuri": [
+      "sayuri1.png",
+      "sayuri2.png",
+      "sayuri3.png"
+    ],
+    "static/galeria/camelot": [
+      "camelot1.png",
+      "camelot2.png",
+      "camelot3.png",
+      "camelot4.jpeg"
+    ],
+    "static/galeria/cherryfield": [
+      "cherryfield1.png",
+      "cherryfield2.png",
+      "cherryfield3.png"
+    ],
+    "static/galeria/dragoncity": [
+      "dragoncity1.png",
+      "dragoncity2.png",
+      "dragoncity3.png"
+    ],
+    "static/galeria/montainlake": [
+      "montainlake2.png",
+      "montainlake3.png"
+    ],
+    "static/galeria/novaribeiro": [
+      "novaribeiro1.png",
+      "novaribeiro2.png"
+    ]
+  }
+}
