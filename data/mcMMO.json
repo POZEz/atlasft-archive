@@ -28,6 +28,7 @@
     {
         "rank": 2,
         "username": "Asluk",
+        "edition": "bedrock",
         "power": 252,
         "skills": {
             "Mineração": 66,
@@ -53,6 +54,7 @@
     {
         "rank": 3,
         "username": "NewGarlic444600",
+        "edition": "bedrock",
         "power": 228,
         "skills": {
             "Mineração": 101,
