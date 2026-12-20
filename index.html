@@ -2088,6 +2088,46 @@
     .leaflet-control-attribution a { color: var(--text-primary) !important; }
     .filter-count { color: var(--text-secondary); }
 
+
+    /* ---------- FIT FC como ícone ---------- */
+    .tool-btn-icon { padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .tool-btn-icon svg { display: block; width: 18px; height: 18px; }
+
+    /* ---------- Modal Sobre (mesma base do dossiê: tela inteira, conteúdo centralizado) ---------- */
+    .about-overlay { z-index: 50; background: rgba(0, 0, 0, 0.88); opacity: 0; transition: opacity 0.16s ease-out; }
+    .about-overlay.open { opacity: 1; }
+    @starting-style { .about-overlay.open { opacity: 0; } }
+    .about-card { max-width: 520px; padding: 26px; gap: 20px; }
+    .about-kicker { font-family: var(--font-pixel); font-size: 10px; letter-spacing: 0.14em; color: var(--accent-emerald); margin-bottom: 6px; }
+    .about-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+    .about-text { font-size: 13px; line-height: 1.65; color: var(--text-secondary); white-space: pre-line; }
+    .about-card .popover-section { gap: 10px; }
+
+    /* ---------- Ajustes: janela um pouco maior e mais espaçada ---------- */
+    #pop-config { padding: 18px; gap: 20px; max-height: calc(100vh - 132px); }
+    @media (min-width: 769px) { #pop-config { width: 344px; } }
+    #pop-config .popover-section { gap: 10px; }
+    #pop-config .popover-title { padding-bottom: 8px; font-size: 10.5px; }
+    #pop-config .draw-tools-grid { gap: 8px; }
+    #pop-config .mini-btn { min-height: 36px; font-size: 11.5px; }
+    #pop-config .control-row { min-height: 34px; font-size: 12.5px; }
+    #pop-config .control-row input[type="range"] { width: 124px; }
+
+    /* ---------- Barra superior no celular: a busca encolhe e os botões sempre cabem na tela ---------- */
+    @media (max-width: 768px) {
+      .search-wrapper { min-width: 0; }
+      .hud-right-dock { min-width: 0; max-width: 100%; }
+      .search-box { min-width: 0; }
+      .search-box input { min-width: 0; width: 100%; }
+      .tool-btn { padding: 0 8px; }
+      .tool-btn-icon { padding: 0 9px; }
+    }
+    @media (max-width: 380px) {
+      .tool-btn { padding: 0 6px; font-size: 9.5px; }
+      .tool-btn-icon { padding: 0 7px; }
+      .tool-btn .px-icon.with-label { margin-right: 4px; }
+    }
+
     /* ---------- Movimento reduzido ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2189,9 +2229,14 @@
 
       <div class="hud-panel tool-group">
         <button class="tool-btn map-only only-2d" data-popover="pop-filters" data-icon="ui/filters">FILTROS</button>
-        <button class="tool-btn map-only" id="btn-fitfc" data-icon="ui/fitfc">FITFC</button>
+        <button class="tool-btn tool-btn-icon map-only" id="btn-fitfc" title="Acervo visual FIT FC" aria-label="Acervo visual FIT FC">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="4.5"/>
+            <path d="M9.5 6.8v9.5M9.5 6.8h3.6a2.35 2.35 0 0 1 0 4.7H9.5m0 0h4.2a2.4 2.4 0 0 1 0 4.8H9.5M11.3 5v1.8M13.7 5v1.8M11.3 16.3V18M13.7 16.3V18"/>
+          </svg>
+        </button>
         <button class="tool-btn map-only only-2d" data-popover="pop-config" data-icon="ui/settings">AJUSTES</button>
-        <button class="tool-btn" data-popover="pop-info" data-icon="ui/info">SOBRE</button>
+        <button class="tool-btn" id="btn-about" data-icon="ui/info" aria-haspopup="dialog">SOBRE</button>
       </div>
 
       <!-- Popover Filtros -->
@@ -2261,24 +2306,6 @@
       </div>
 
       <!-- Popover Sobre -->
-      <div class="hud-popover" id="pop-info">
-        <div class="popover-section">
-          <div class="popover-title">AtlasFT Archive</div>
-          <div id="dynamic-info-meta" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); line-height: 1.6;"></div>
-        </div>
-
-        <div class="popover-section" id="info-community-section" style="display: none;">
-          <div class="popover-title">Comunidade e Envios</div>
-          <p style="font-size: 11.5px; color: var(--text-secondary); line-height: 1.45;">
-            Envie capturas antigas ou coordenadas de construções pelos canais oficiais para indexação no arquivo.
-          </p>
-          <div class="info-links-grid" id="info-community-links"></div>
-        </div>
-
-        <button class="mini-btn" id="replay-tutorial-btn" style="width: 100%; border-color: var(--border-strong); color: var(--text-primary);">
-          Rever guia de navegação
-        </button>
-      </div>
     </div>
   </header>
 
@@ -2396,6 +2423,35 @@
   </section>
 
   <!-- DOSSIÊ DO JOGADOR -->
+  <!-- MODAL SOBRE -->
+  <div class="dossier-overlay about-overlay" id="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
+    <div class="dossier-card about-card">
+      <div class="dossier-head">
+        <div>
+          <div class="about-kicker">SOBRE</div>
+          <div id="about-title" class="about-title">AtlasFT Archive</div>
+        </div>
+        <button class="mini-btn" id="about-close-btn" title="Fechar" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="popover-section">
+        <div id="dynamic-info-meta" class="about-text"></div>
+      </div>
+
+      <div class="popover-section" id="info-community-section" style="display: none;">
+        <div class="popover-title">Comunidade e Envios</div>
+        <p class="about-text">
+          Envie capturas antigas ou coordenadas de construções pelos canais oficiais para indexação no arquivo.
+        </p>
+        <div class="info-links-grid" id="info-community-links"></div>
+      </div>
+
+      <button class="mini-btn" id="replay-tutorial-btn" style="width: 100%; border-color: var(--border-strong); color: var(--text-primary);">
+        Rever guia de navegação
+      </button>
+    </div>
+  </div>
+
   <div class="dossier-overlay" id="dossier-overlay">
     <div class="dossier-card">
       <div class="dossier-head">
@@ -2902,9 +2958,15 @@
     // 3. IDENTIFICAÇÃO OPCIONAL DE EDIÇÃO (JAVA / BEDROCK / NÃO INFORMADO)
     // =========================================================================
     function parseOptionalEdition(rawEntry) {
-      if (!rawEntry || typeof rawEntry.edition !== 'string') return null;
-      const val = rawEntry.edition.trim().toLowerCase();
-      if (val === 'java' || val === 'bedrock') return val;
+      if (!rawEntry) return null;
+      const raw = [rawEntry.edition, rawEntry.edicao, rawEntry.platform].find(v => typeof v === 'string' && v.trim());
+      if (raw) {
+        const val = raw.trim().toLowerCase();
+        if (['java', 'je'].includes(val)) return 'java';
+        if (['bedrock', 'be', 'geyser', 'floodgate'].includes(val)) return 'bedrock';
+      }
+      // Nicks Java não aceitam '.', então o prefixo '.' do Floodgate identifica Bedrock com segurança
+      if (typeof rawEntry.username === 'string' && rawEntry.username.startsWith('.')) return 'bedrock';
       return null;
     }
 
@@ -3023,19 +3085,139 @@
       }
     }
 
+    // ---------------------------------------------------------------------
+    // SKIN LOCAL DE JOGADORES BEDROCK: data/skins/<nick>.png
+    // O PNG (64x64, 64x32 ou 128x128) vira uma figura frontal de corpo inteiro/rosto via canvas,
+    // no mesmo formato das imagens usadas hoje no pódio. Sem arquivo -> fluxo anterior (Geyser) -> silhueta.
+    // ---------------------------------------------------------------------
+    const LOCAL_SKIN_SCALE = { body: 6, head: 8 };
+    const localSkinCache = new Map();
+    let skinRequestSeq = 0;
+
+    function loadImageElement(url) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('skin indisponível'));
+        im.src = url;
+      });
+    }
+
+    // Usa o índice (data/filelist.json) para achar o arquivo sem 404 e sem depender de maiúsculas/minúsculas
+    async function resolveLocalSkinCandidates(username) {
+      const names = [...new Set([username, String(username).replace(/^[.*]/, '')])].filter(Boolean);
+      const dirs = await getFileList();
+      const key = dirs && Object.keys(dirs).find(k => k.toLowerCase() === 'data/skins');
+      if (!key) return names.map(n => `./data/skins/${encodeURIComponent(n)}.png`);
+      const files = (dirs[key] || []).map(String);
+      return names
+        .map(n => files.find(f => f.toLowerCase() === `${n}.png`.toLowerCase()))
+        .filter(Boolean)
+        .map(f => `./data/skins/${encodeURIComponent(f)}`);
+    }
+
+    function renderSkinFromImage(img, variant) {
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      if (w < 64 || (h !== w && h !== w / 2)) throw new Error('formato de skin inválido');
+      const k = w / 64;
+      const legacy = h === w / 2;
+
+      const src = document.createElement('canvas');
+      src.width = w; src.height = h;
+      const sctx = src.getContext('2d', { willReadFrequently: true });
+      sctx.drawImage(img, 0, 0);
+
+      // Braço fino (modelo "slim"): a 4ª coluna da face frontal do braço é transparente
+      let slim = false;
+      if (!legacy) {
+        const col = sctx.getImageData(Math.round(47 * k), Math.round(20 * k), Math.max(1, Math.round(k)), Math.round(12 * k)).data;
+        slim = true;
+        for (let i = 3; i < col.length; i += 4) { if (col[i] > 0) { slim = false; break; } }
+      }
+
+      const px = LOCAL_SKIN_SCALE[variant];
+      const out = document.createElement('canvas');
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      const blit = (sx, sy, sw, sh, dx, dy, flip = false) => {
+        ctx.save();
+        if (flip) {
+          ctx.translate((dx + sw) * px, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(src, sx * k, sy * k, sw * k, sh * k, 0, dy * px, sw * px, sh * px);
+        } else {
+          ctx.drawImage(src, sx * k, sy * k, sw * k, sh * k, dx * px, dy * px, sw * px, sh * px);
+        }
+        ctx.restore();
+      };
+
+      if (variant === 'head') {
+        out.width = 8 * px; out.height = 8 * px;
+        blit(8, 8, 8, 8, 0, 0);
+        blit(40, 8, 8, 8, 0, 0);
+        return out.toDataURL('image/png');
+      }
+
+      out.width = 16 * px; out.height = 32 * px;
+      ctx.imageSmoothingEnabled = false;
+      const aw = slim ? 3 : 4;
+      // camada base
+      blit(8, 8, 8, 8, 4, 0);                        // cabeça
+      blit(20, 20, 8, 12, 4, 8);                     // tronco
+      blit(44, 20, aw, 12, 4 - aw, 8);               // braço direito (esquerda de quem vê)
+      legacy ? blit(44, 20, aw, 12, 12, 8, true) : blit(36, 52, aw, 12, 12, 8);   // braço esquerdo
+      blit(4, 20, 4, 12, 4, 20);                     // perna direita
+      legacy ? blit(4, 20, 4, 12, 8, 20, true) : blit(20, 52, 4, 12, 8, 20);      // perna esquerda
+      // camadas externas
+      if (!legacy) {
+        blit(20, 36, 8, 12, 4, 8);                   // jaqueta
+        blit(44, 36, aw, 12, 4 - aw, 8);             // manga direita
+        blit(52, 52, aw, 12, 12, 8);                 // manga esquerda
+        blit(4, 36, 4, 12, 4, 20);                   // calça direita
+        blit(4, 52, 4, 12, 8, 20);                   // calça esquerda
+      }
+      blit(40, 8, 8, 8, 4, 0);                       // chapéu
+      return out.toDataURL('image/png');
+    }
+
+    async function loadLocalBedrockSkin(username, variant) {
+      for (const url of await resolveLocalSkinCandidates(username)) {
+        const key = `${url}|${variant}`;
+        if (!localSkinCache.has(key)) {
+          localSkinCache.set(key, loadImageElement(url).then(im => renderSkinFromImage(im, variant)).catch(() => null));
+        }
+        const rendered = await localSkinCache.get(key);
+        if (rendered) return rendered;
+      }
+      return null;
+    }
+
+    // Fluxo anterior para Bedrock (Geyser), agora usado só quando não há skin local
+    function applyGeyserBedrockSkin(imgEl, player, variant, token) {
+      resolveBedrockTextureId(player.username).then(textureId => {
+        if (!textureId || imgEl.dataset.skinReq !== token) return;
+        const url = variant === 'body'
+          ? `https://mc-heads.net/body/${encodeURIComponent(textureId)}/150`
+          : `https://mc-heads.net/avatar/${encodeURIComponent(textureId)}/48`;
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = variant === 'body' ? VOXEL_BEDROCK_BODY : VOXEL_HEAD_FALLBACK;
+        };
+        imgEl.src = url;
+      });
+    }
+
     function applyPlayerSkin(imgEl, player, variant = 'body') {
       if (player.edition === 'bedrock') {
         imgEl.src = variant === 'body' ? VOXEL_BEDROCK_BODY : VOXEL_HEAD_FALLBACK;
-        resolveBedrockTextureId(player.username).then(textureId => {
-          if (!textureId) return;
-          const url = variant === 'body'
-            ? `https://mc-heads.net/body/${encodeURIComponent(textureId)}/150`
-            : `https://mc-heads.net/avatar/${encodeURIComponent(textureId)}/48`;
-          imgEl.onerror = () => {
-            imgEl.onerror = null;
-            imgEl.src = variant === 'body' ? VOXEL_BEDROCK_BODY : VOXEL_HEAD_FALLBACK;
-          };
-          imgEl.src = url;
+        const token = String(++skinRequestSeq);
+        imgEl.dataset.skinReq = token;
+        loadLocalBedrockSkin(player.username, variant).then(local => {
+          if (imgEl.dataset.skinReq !== token) return;
+          if (local) { imgEl.onerror = null; imgEl.src = local; return; }
+          applyGeyserBedrockSkin(imgEl, player, variant, token);
         });
         return;
       }
@@ -3134,7 +3316,7 @@
     }
 
     function formatMoney(val) {
-      return `ÐC ${Number(val || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      return `$ ${Number(val || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     function buildShareLink(paramsObj) {
@@ -3952,7 +4134,7 @@
           className: 'map-label-container',
           html: `<div class="map-label-text ${isSelected ? 'selected' : ''}">${escapeHtml(m.name)}</div>`,
           iconSize: [200, 22],
-          iconAnchor: [20, -4]
+          iconAnchor: [100, -4]
         });
         const labelMarker = L.marker(latlng, { icon: labelIcon, interactive: true });
         labelMarker.on('click', onSelect);
@@ -5440,7 +5622,42 @@
     });
 
     document.getElementById('tut-dismiss-all').addEventListener('click', dismissTutorial);
-    document.getElementById('replay-tutorial-btn').addEventListener('click', () => startTutorial(true));
+    document.getElementById('replay-tutorial-btn').addEventListener('click', () => { closeAbout(); startTutorial(true); });
+
+    // ---------------- Modal Sobre ----------------
+    const aboutOverlay = document.getElementById('about-overlay');
+    let aboutReturnFocus = null;
+
+    function openAbout() {
+      closeAllPopovers();
+      searchResults.classList.remove('open');
+      aboutReturnFocus = document.activeElement;
+      aboutOverlay.classList.add('open');
+      aboutOverlay.setAttribute('aria-hidden', 'false');
+      playSound('open');
+      document.getElementById('about-close-btn').focus();
+    }
+
+    function closeAbout() {
+      if (!aboutOverlay.classList.contains('open')) return false;
+      aboutOverlay.classList.remove('open');
+      aboutOverlay.setAttribute('aria-hidden', 'true');
+      playSound('close');
+      if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
+      return true;
+    }
+
+    document.getElementById('btn-about').addEventListener('click', (e) => { e.stopPropagation(); openAbout(); });
+    document.getElementById('about-close-btn').addEventListener('click', closeAbout);
+    aboutOverlay.addEventListener('click', (e) => { if (e.target === aboutOverlay) closeAbout(); });
+    aboutOverlay.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusables = [...aboutOverlay.querySelectorAll('button, a[href]')].filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     // =========================================================================
     // 18. INICIALIZAÇÃO DO HUD, LEAFLET & ATALHOS
@@ -5563,6 +5780,7 @@
       }
       if (e.key === 'Escape') {
         if (isTutorialOpen) { dismissTutorial(); return; }
+        if (closeAbout()) return;
         if (dossierOverlay.classList.contains('open')) { dossierOverlay.classList.remove('open'); return; }
         if (lightbox.classList.contains('open')) { lightbox.classList.remove('open'); return; }
         if (sheetFitfc.classList.contains('open')) { sheetFitfc.classList.remove('open'); syncOverlayState(); return; }
