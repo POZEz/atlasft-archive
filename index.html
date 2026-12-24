@@ -4134,7 +4134,7 @@
           className: 'map-label-container',
           html: `<div class="map-label-text ${isSelected ? 'selected' : ''}">${escapeHtml(m.name)}</div>`,
           iconSize: [200, 22],
-          iconAnchor: [100, -4]
+          iconAnchor: [20, -4]
         });
         const labelMarker = L.marker(latlng, { icon: labelIcon, interactive: true });
         labelMarker.on('click', onSelect);
